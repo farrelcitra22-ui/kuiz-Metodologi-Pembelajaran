@@ -1,0 +1,104 @@
+:root{
+  --bg:#EEF5F6;--card:#FFFFFF;--ink:#14323B;--muted:#5A727A;--line:#CFE0E4;
+  --primary:#1F7A8C;--primary-ink:#FFFFFF;--ok:#2E7D4F;--ok-bg:#E3F4EA;
+  --soft:#9A5B00;--soft-bg:#FFF1D9;--track:#D6E6EA;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1E23;--card:#172B32;--ink:#E7F1F3;--muted:#9DB5BC;--line:#2A424B;
+    --primary:#5CB8CB;--primary-ink:#0B1B20;--ok:#7BD59C;--ok-bg:#16352A;
+    --soft:#F0BE6E;--soft-bg:#3A2D14;--track:#2A424B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1E23;--card:#172B32;--ink:#E7F1F3;--muted:#9DB5BC;--line:#2A424B;
+  --primary:#5CB8CB;--primary-ink:#0B1B20;--ok:#7BD59C;--ok-bg:#16352A;
+  --soft:#F0BE6E;--soft-bg:#3A2D14;--track:#2A424B;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;font-size:17px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.45rem;line-height:1.25;margin:4px 0 4px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin:0 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--primary);transform:translateY(-2px) rotate(-.4deg)}
+.opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.opt .l{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--track);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{background:var(--ok);color:var(--card)}
+.opt.picked{border-color:var(--soft);background:var(--soft-bg)}
+.opt.picked .l{background:var(--soft);color:var(--card)}
+.link{background:none;border:0;color:var(--primary);font:inherit;font-weight:600;padding:6px 0;margin-top:12px;cursor:pointer;text-decoration:underline}
+.hint{margin-top:6px;color:var(--muted);font-size:.95rem}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px}
+.fb.ok{background:var(--ok-bg)}
+.fb.no{background:var(--soft-bg)}
+.fb b{display:block;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}
+.fb.no b{color:var(--soft)}
+.fb p{margin:0}
+.btn{display:inline-block;margin-top:16px;font:inherit;font-weight:800;background:var(--primary);color:var(--primary-ink);border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.score{font-size:3rem;font-weight:800;line-height:1;margin:6px 0}
+.hide{display:none}
+
+
+/* ===== Animasi lucu ===== */
+.head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.head h1{margin:0}
+.mascot{flex:0 0 auto;font-size:2.8rem;line-height:1;display:inline-block;transform-origin:50% 90%;animation:bob 2.4s ease-in-out infinite}
+.mascot.jump{animation:jump .8s ease,bob 2.4s ease-in-out .8s infinite}
+.mascot.tilt{animation:tilt .9s ease,bob 2.4s ease-in-out .9s infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes jump{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-26px) scale(1.2,.9) rotate(-10deg)}50%{transform:translateY(0) scale(.9,1.1)}70%{transform:translateY(-12px) scale(1.1) rotate(10deg)}100%{transform:translateY(0) scale(1)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}}
+
+.bar>i{background-image:linear-gradient(45deg,rgba(255,255,255,.3) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.3) 75%,transparent 75%);background-size:20px 20px;animation:stripes 1s linear infinite;transition:width .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stripes{to{background-position:20px 0}}
+
+.card.enter{animation:slideIn .5s cubic-bezier(.2,1.4,.4,1)}
+.card.enter .opt{animation:optIn .45s cubic-bezier(.2,1.4,.4,1) both}
+.card.enter .opt:nth-child(2){animation-delay:.07s}
+.card.enter .opt:nth-child(3){animation-delay:.14s}
+.card.enter .opt:nth-child(4){animation-delay:.21s}
+@keyframes slideIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes optIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+.opt.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.opt.wiggle{animation:wiggle .6s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07) rotate(-1.5deg)}70%{transform:scale(.98) rotate(1deg)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-2deg) translateX(-4px)}40%{transform:rotate(2deg) translateX(4px)}60%{transform:rotate(-1deg) translateX(-2px)}80%{transform:rotate(1deg) translateX(2px)}}
+
+.fb:not(.hide){animation:fbIn .45s cubic-bezier(.2,1.4,.4,1)}
+.btn:not(.hide){animation:fbIn .45s .1s cubic-bezier(.2,1.4,.4,1) both}
+.btn:active{transform:scale(.95)}
+@keyframes fbIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
+#result{text-align:center}
+#result .score{animation:scoreBeat 1.2s ease-in-out 1s infinite}
+@keyframes scoreBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:50;font-size:1.4rem;will-change:transform}
+.fx.burst{animation:burst .95s ease-out forwards}
+@keyframes burst{0%{transform:translate(var(--x),var(--y)) scale(.3) rotate(0);opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(1.2) rotate(var(--r));opacity:0}}
+.fx.rain{animation:rain var(--t,3s) linear both}
+@keyframes rain{0%{transform:translate(var(--x),-50px) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),105vh) rotate(var(--r));opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Halaman awal ===== */
+.start{text-align:center;padding:28px 20px}
+.start .hello{font-size:1.25rem;font-weight:800;margin:0 0 6px}
+.start .sub{margin:0}
+.card.start .btn{font-size:1.2rem;padding:14px 38px;margin-top:20px;animation:startPulse 1.6s ease-in-out infinite}
+.card.start .btn:hover{animation-play-state:paused;transform:scale(1.06) rotate(-2deg)}
+@keyframes startPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}

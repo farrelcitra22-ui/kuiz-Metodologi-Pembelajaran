@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bijak Menghadapi Konflik dan Mengendalikan Emosi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="head"><div class="mascot" id="mascot" aria-hidden="true">😊</div><h1>Bijak Menghadapi Konflik dan Mengendalikan Emosi</h1></div>
+  <p class="sub">Kuis BK untuk siswa SMP. Tidak ada nilai yang menentukan kamu, ini untuk latihan berpikir sebelum bertindak.</p>
+
+  <section id="start" class="card start">
+    <p class="hello">Siap berlatih bijak menghadapi konflik?</p>
+    <p class="sub">10 soal situasi sehari-hari. Pilih jawaban yang menurutmu paling tepat, ya!</p>
+    <button class="btn" id="startBtn" type="button">Mulai Kuis</button>
+  </section>
+
+  <section id="quiz" class="card hide">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="count"></span><span id="pts"></span></div>
+    <p class="q" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <button class="link" id="hintBtn" type="button">Butuh petunjuk?</button>
+    <div class="hint hide" id="hint"></div>
+    <div class="fb hide" id="fb" role="status" aria-live="polite"></div>
+    <button class="btn hide" id="next" type="button">Lanjut</button>
+  </section>
+
+  <section id="result" class="card hide">
+    <p class="sub" style="margin:0">Skor kamu</p>
+    <div class="score" id="score"></div>
+  </section>
+</main>
+
+<script>
+var Q=[
+{p:"Saat diskusi kelompok, Dimas tidak setuju dengan idemu dan berkata, “Idenya kurang cocok.” Kamu merasa kesal dan dadamu terasa panas. Apa yang sebaiknya kamu lakukan pertama kali?",
+ o:["Langsung membalas dengan nada tinggi supaya Dimas tahu kamu kesal","Menyadari perasaan kesalmu, tarik napas pelan, lalu dengarkan alasan Dimas","Diam saja dan tidak mau ikut diskusi lagi","Menceritakan kekesalanmu ke teman lain di belakang Dimas"],c:1,
+ h:"Apa yang bisa kamu lakukan sebelum bicara?",ok:"Keren, tepat sekali!",no:"Pilihan yang wajar, tapi ada yang lebih membantu.",
+ e:"Mengenali perasaan dan menenangkan diri lebih dulu membuat kita bisa berpikir jernih. Dengan mendengarkan alasan Dimas, kamu bisa menemukan titik temu. Perbedaan pendapat itu wajar dalam kerja sama."},
+{p:"Di kelas, ada teman yang menyebut namamu dengan nada mengejek sambil tertawa. Kamu merasa malu dan marah. Cara yang paling sehat adalah...",
+ o:["Membalas dengan ejekan yang lebih menyakitkan","Mendorong temanmu supaya berhenti","Menyampaikan dengan tenang bahwa ejekan itu tidak nyaman, dan bila berulang, minta bantuan guru BK atau wali kelas","Pura-pura tidak peduli dan menyimpannya sendiri"],c:2,
+ h:"Ada cara yang tegas tapi tidak menyakiti, dan kamu tidak harus menghadapinya sendirian.",ok:"Mantap, kamu memilih jalan yang sehat!",no:"Hampir! Yuk lihat pilihan yang lebih aman.",
+ e:"Menyampaikan perasaan dengan tenang itu tegas tanpa menyakiti. Jika ejekan terus berulang, meminta bantuan orang dewasa di sekolah adalah langkah yang bijak dan berani, bukan tanda lemah."},
+{p:"Di grup chat kelas, Rani mengetik, “Ya udah terserah.” Kamu langsung mengira dia marah padamu. Apa langkah paling tepat?",
+ o:["Membalas dengan pesan kesal di grup supaya semua tahu","Mengajak Rani bicara langsung atau lewat pesan pribadi untuk memastikan maksudnya","Mengeluarkan Rani dari lingkaran pertemanan","Menyindir lewat status media sosial"],c:1,
+ h:"Teks tidak membawa ekspresi wajah. Apa yang perlu dilakukan sebelum menyimpulkan?",ok:"Tepat! Klarifikasi itu kunci.",no:"Wajar kalau langsung berpikir begitu. Yuk coba cara yang lebih jelas.",
+ e:"Pesan teks tidak menunjukkan nada suara atau ekspresi wajah, jadi mudah disalahartikan. Bertanya langsung membantu memastikan maksud sebenarnya sebelum kita menyimpulkan."},
+{p:"Kamu sangat kesal pada temanmu dan sudah mengetik pesan panjang penuh kata-kata kasar. Sebelum menekan tombol kirim, apa yang paling bijak dilakukan?",
+ o:["Kirim saja, biar lega","Kirim ke grup supaya ada yang membelamu","Tunda mengirim, tenangkan diri dulu, lalu pikirkan apa dampaknya jika pesan itu terbaca","Hapus pesan dan blokir temanmu selamanya"],c:2,
+ h:"Jeda sejenak bisa mengubah banyak hal.",ok:"Bagus, kamu berpikir sebelum bertindak!",no:"Tidak apa-apa, ini memang sulit saat emosi sedang tinggi.",
+ e:"Pesan yang sudah terkirim sulit ditarik kembali dan bisa melukai perasaan atau merusak pertemanan. Memberi jeda membantu emosi mereda sehingga kamu bisa memilih kata yang lebih baik."},
+{p:"Kelasmu kalah di lomba futsal antarkelas. Beberapa teman mulai saling menyalahkan. Sikap yang paling membantu tim adalah...",
+ o:["Ikut menyalahkan pemain yang tadi gagal mencetak gol","Mengakui rasa kecewa, lalu mengajak tim membahas apa yang bisa diperbaiki untuk lomba berikutnya","Menuduh wasit tidak adil dan marah-marah","Berhenti ikut lomba apa pun"],c:1,
+ h:"Kalah bisa jadi bahan belajar.",ok:"Sikap sportif yang keren!",no:"Rasa kecewa itu wajar. Yuk lihat cara menyalurkannya dengan lebih baik.",
+ e:"Kecewa saat kalah itu manusiawi. Mengubah kekecewaan menjadi pelajaran membuat tim lebih kuat, sedangkan saling menyalahkan hanya menambah luka."},
+{p:"Guru memberi masukan bahwa presentasimu kurang jelas, dan kamu merasa sedih serta sedikit tersinggung. Apa cara berpikir yang paling membantu?",
+ o:["Masukan berarti aku tidak berguna","Guru pasti sengaja ingin mempermalukanku","Masukan ini membantuku tahu bagian mana yang bisa diperbaiki, jadi aku akan bertanya contohnya","Lebih baik tidak pernah presentasi lagi supaya tidak dikritik"],c:2,
+ h:"Kritik membicarakan hasil, bukan nilai dirimu.",ok:"Pola pikir yang sangat baik!",no:"Perasaan tersinggung itu wajar. Coba lihat sudut pandang lain ya.",
+ e:"Kritik tentang hasil kerja berbeda dengan penilaian terhadap dirimu sebagai pribadi. Memandang masukan sebagai petunjuk perbaikan membantu kita berkembang."},
+{p:"Dalam kerja kelompok, ada anggota yang belum mengerjakan bagiannya padahal tugas dikumpulkan besok. Kamu mulai kesal. Langkah paling tepat adalah...",
+ o:["Mengerjakan semuanya sendiri sambil memendam kesal","Mengumumkan di grup bahwa dia malas","Menanyakan kendalanya dengan baik, lalu bersama-sama membagi ulang tugas","Melaporkan ke guru tanpa bicara dengannya lebih dulu"],c:2,
+ h:"Cari tahu dulu penyebabnya sebelum mengambil kesimpulan.",ok:"Pas banget, kamu memilih jalan kerja sama!",no:"Perasaan kesalmu bisa dimengerti. Yuk cari cara yang lebih sehat.",
+ e:"Bertanya tentang kendala membuka kemungkinan ada hal yang belum kamu ketahui. Membahas solusi bersama menyelesaikan masalah tanpa merusak hubungan. Jika tidak berhasil, melibatkan guru boleh dilakukan."},
+{p:"Saat emosi memuncak dan dadamu terasa sesak, cara menenangkan diri yang aman dan sehat adalah...",
+ o:["Memukul meja atau melempar barang","Menarik napas dalam beberapa kali, menjauh sebentar, atau minum air putih","Berteriak ke arah teman yang membuatmu marah","Menahan semuanya tanpa menyadarinya"],c:1,
+ h:"Pilih cara yang tidak membahayakan siapa pun.",ok:"Betul, tubuhmu butuh jeda dulu!",no:"Banyak orang melakukannya, tapi ada cara yang lebih aman.",
+ e:"Napas dalam dan jeda singkat membantu tubuh lebih tenang sehingga pikiran bisa bekerja dengan baik. Memukul atau berteriak bisa melukai diri sendiri dan orang lain."},
+{p:"Sinta meminjam pensil warnamu dan mengembalikannya dalam keadaan patah. Kamu marah. Pernyataan “Aku” mana yang paling baik untuk disampaikan?",
+ o:["“Kamu ceroboh banget, nggak akan kupinjami lagi!”","“Aku sedih pensil warnaku patah. Lain kali tolong lebih hati-hati ya.”","“Semua orang juga tahu kamu nggak bisa dipercaya.”","“Nggak apa-apa,” padahal kamu masih sangat kesal"],c:1,
+ h:"Mulailah dengan perasaanmu sendiri, bukan kesalahan orang lain.",ok:"Komunikasi yang asertif, hebat!",no:"Kamu sudah berusaha. Coba perhatikan cara menyampaikan yang tidak menyerang.",
+ e:"Pernyataan “Aku” menjelaskan perasaan dan harapanmu tanpa menyerang orang lain, sehingga lawan bicara lebih mudah mendengarkan dan tidak merasa dihakimi."},
+{p:"Kamu dan sahabatmu bertengkar hingga saling diam beberapa hari. Kamu ingin berbaikan. Urutan langkah yang paling tepat adalah...",
+ o:["Menunggu dia minta maaf duluan sambil terus menjauh","Menenangkan diri, mengajaknya bicara, saling mendengarkan, lalu mencari solusi bersama","Minta teman lain menyampaikan marahmu padanya","Berpura-pura tidak terjadi apa-apa tanpa membahasnya"],c:1,
+ h:"Ingat: tenang, bicara, dengar, cari solusi.",ok:"Luar biasa, kamu paham langkah-langkahnya!",no:"Niat berbaikanmu sudah bagus. Tinggal menyusun langkahnya.",
+ e:"Penyelesaian konflik yang sehat dimulai dari tenang, dilanjutkan dengan komunikasi dua arah, lalu mencari solusi yang adil bagi kedua pihak. Jika terasa sulit, guru BK siap membantu."}
+];
+var LB=["A","B","C","D"],i=0,score=0,done=false,order=[],log=[];
+var $=function(id){return document.getElementById(id)};
+
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+
+var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setMascot(e,c){
+  var m=$("mascot");m.textContent=e;m.className="mascot";
+  if(!REDUCE){void m.offsetWidth;if(c)m.classList.add(c)}
+}
+function replay(el){
+  if(REDUCE)return;
+  el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");
+  setTimeout(function(){el.classList.remove("enter")},900);
+}
+function fx(txt,vars,cls){
+  var s=document.createElement("span");
+  s.className="fx "+cls;s.textContent=txt;s.setAttribute("aria-hidden","true");
+  for(var k in vars)s.style.setProperty(k,vars[k]);
+  s.addEventListener("animationend",function(){s.remove()});
+  document.body.appendChild(s);
+}
+var EM=["⭐","🎉","✨","💙","🌈","🎈"];
+function burst(el){
+  if(REDUCE)return;
+  var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(var n=0;n<16;n++){
+    var a=Math.random()*Math.PI*2,d=60+Math.random()*90;
+    fx(EM[n%EM.length],{"--x":x+"px","--y":y+"px","--dx":Math.cos(a)*d+"px","--dy":Math.sin(a)*d-40+"px","--r":(Math.random()*540-270)+"deg"},"burst");
+  }
+}
+function rain(){
+  if(REDUCE)return;
+  for(var n=0;n<36;n++){
+    fx(EM[n%EM.length],{"--x":Math.random()*window.innerWidth+"px","--dx":(Math.random()*120-60)+"px","--r":(Math.random()*720-360)+"deg","--t":(2.2+Math.random()*1.8)+"s","animation-delay":(Math.random()*1.2)+"s"},"rain");
+  }
+}
+function countUp(n){
+  var el=$("score"),T=Q.length;
+  if(REDUCE||n===0){el.textContent=n+" / "+T;return}
+  var st=null;
+  function f(ts){
+    if(!st)st=ts;
+    var p=Math.min((ts-st)/1000,1);
+    el.textContent=Math.round(p*n)+" / "+T;
+    if(p<1)requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+}
+
+function show(){
+  var q=Q[i];done=false;
+  setMascot("😊","");replay($("quiz"));
+  order=shuffle([0,1,2,3]);
+  $("count").textContent="Soal "+(i+1)+" dari "+Q.length;
+  $("pts").textContent="Benar: "+score;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("qtext").textContent=q.p;
+  var box=$("opts");box.innerHTML="";
+  order.forEach(function(orig,pos){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";b.dataset.orig=orig;
+    b.innerHTML='<span class="l">'+LB[pos]+'</span><span></span>';
+    b.lastChild.textContent=q.o[orig];
+    b.onclick=function(){pick(orig)};
+    box.appendChild(b);
+  });
+  $("hint").classList.add("hide");$("hint").textContent=q.h;
+  $("hintBtn").classList.remove("hide");
+  $("fb").classList.add("hide");$("next").classList.add("hide");
+  $("next").textContent=i===Q.length-1?"Lihat hasil":"Lanjut";
+}
+
+function pick(orig){
+  if(done)return;done=true;
+  var q=Q[i],right=orig===q.c;
+  if(right)score++;
+  log.push(right);
+  document.querySelectorAll(".opt").forEach(function(b){
+    b.disabled=true;
+    var o=+b.dataset.orig;
+    if(o===q.c)b.classList.add("right");
+    else if(o===orig)b.classList.add("picked");
+  });
+  var pos=order.indexOf(q.c),fb=$("fb");
+  var pe=document.querySelector('.opt[data-orig="'+orig+'"]');
+  setMascot(right?"🥳":"🤗",right?"jump":"tilt");
+  pe.classList.add(right?"pop":"wiggle");
+  if(right)burst(pe);
+  fb.className="fb "+(right?"ok":"no");
+  fb.innerHTML="<b></b><p></p>";
+  fb.firstChild.textContent=right?q.ok:q.no;
+  fb.lastChild.textContent=(right?"":"Jawaban yang paling tepat: "+LB[pos]+". ")+q.e;
+  $("hintBtn").classList.add("hide");$("hint").classList.add("hide");
+  $("next").classList.remove("hide");
+  $("pts").textContent="Benar: "+score;
+  $("next").focus();
+}
+
+function finish(){
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  setMascot("🏆","jump");replay($("result"));
+  countUp(score);rain();
+  window.scrollTo(0,0);
+}
+
+$("hintBtn").onclick=function(){$("hint").classList.toggle("hide")};
+$("next").onclick=function(){i++;if(i>=Q.length)finish();else{show();window.scrollTo(0,0)}};
+$("startBtn").onclick=function(){
+  $("start").classList.add("hide");$("quiz").classList.remove("hide");
+  show();window.scrollTo(0,0);
+};
+setMascot("😊","jump");replay($("start"));
+</script>
+</body>
+</html>
